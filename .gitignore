@@ -1,0 +1,26 @@
+# Secrets & personal
+High confidential-ignore please/
+Things I learned.txt
+.env
+*.pem
+*.key
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+crash.log
+tfplan
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / misc
+node_modules/
+.DS_Store
