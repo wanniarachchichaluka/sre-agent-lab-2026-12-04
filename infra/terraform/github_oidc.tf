@@ -34,6 +34,7 @@ resource "aws_iam_role" "gha_terraform_plan" {
 }
 
 data "aws_iam_policy_document" "gha_terraform_plan" {
+  #checkov:skip=CKV_AWS_356:Describe* actions require wildcard resource
   statement {
     actions   = ["ec2:Describe*", "iam:Get*", "s3:List*"]
     resources = ["*"]

@@ -9,7 +9,7 @@ terraform {
   }
 
   backend "s3" {
-    bucket       = "Need to replace with state bucket: eg: sre-agent-lab-tfstate-a1b2c3d4"
+    bucket       = "sre-agent-lab-tfstate-64b1627a"
     key          = "main/terraform.tfstate"
     region       = "ap-south-1"
     use_lockfile = true
@@ -22,7 +22,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      project = var.project
+      Project = var.project
     }
   }
 }

@@ -20,5 +20,5 @@ variable "instance_type" {
 
 variable "bedrock_model_arn" {
   type    = string
-  default = "Bedrock model ARN to allow invocation (need to fill this later when using Bedrock)"
+  default = ""
 }

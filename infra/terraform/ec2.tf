@@ -13,9 +13,12 @@ data "aws_ami" "ubuntu" {
 }
 
 resource "aws_instance" "k3s" {
+  #checkov:skip=CKV_AWS_88:Intentional - public IP required for outbound SSM/GHCR/Bedrock access
+  #checkov:skip=CKV_AWS_126:Detailed monitoring not needed for a short-lived lab instance
   ami                    = data.aws_ami.ubuntu.id
   instance_type          = var.instance_type
-  subnet_id              = data.aws_subnets.defaualt.ids[0]
+  ebs_optimized          = true
+  subnet_id              = data.aws_subnets.default.ids[0]
   vpc_security_group_ids = [aws_security_group.k3s.id]
   iam_instance_profile   = aws_iam_instance_profile.k3s_node.name
 

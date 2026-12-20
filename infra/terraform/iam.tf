@@ -34,3 +34,10 @@ resource "aws_iam_instance_profile" "k3s_node" {
   name = "${var.project}-k3s-node-profile"
   role = aws_iam_role.k3s_node.name
 }
+
+resource "aws_iam_role_policy" "bedrock_invoke" {
+  count  = var.bedrock_model_arn != "" ? 1 : 0
+  name   = "${var.project}-bedrock-invoke"
+  role   = aws_iam_role.k3s_node.id
+  policy = data.aws_iam_policy_document.bedrock_invoke[0].json
+}
